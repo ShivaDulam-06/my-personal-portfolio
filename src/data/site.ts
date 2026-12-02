@@ -13,6 +13,7 @@ export const site = {
   email: 'shivadulam6@gmail.com',
   github: 'https://github.com/ShivaDulam-06',
   linkedin: 'https://www.linkedin.com/in/shiva-dulam',
+  instagram: 'https://www.instagram.com/the_electronix_guy',
   // Formspree form endpoint for the Contact page
   formspreeEndpoint: 'https://formspree.io/f/meaenwao',
   // Path to your resume PDF — place the file in public/resume.pdf
