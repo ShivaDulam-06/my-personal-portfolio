@@ -2,33 +2,33 @@
 
 ## Product intent & audience
 
-- Astro-based portfolio or project showcase site with project detail modals.
-- Audience: visitors browsing project details on both desktop and mobile.
+- Astro 5.2.5 static portfolio for an Electronics & Embedded Systems Engineer (embedded systems, IoT, firmware, microcontrollers, PCB design).
+- Audience: recruiters/peers browsing on desktop and mobile; should read as a premium hardware-oriented engineering portfolio, not a generic software dev template.
+- Six content routes (Home, About, Projects, Skills, Resume, Contact) plus custom 404.
 
 ## Brand personality & voice
 
-- Not yet explicitly defined; current tone is technical and detail-oriented.
+- Technical depth, hardware orientation, attention to detail, engineering professionalism; restrained and authentic rather than flashy.
 
 ## Visual design & UX direction
 
-- Project modal (`src/components/ProjectModal.astro`) has distinct desktop and mobile styling via media query.
-- Desktop: `margin: 6vh`, `max-height: 88vh`, border-radius applied.
-- Mobile: slide-up animation (`modal-slide-up`); dialog/panel sized with `100vh` fallback then `100dvh`.
-- Close (X) button is 34px wide, absolute-positioned top-right of modal panel; not sticky.
-- Modal heading/meta uses `padding-right: 40px` to avoid overlap with close button.
-- Layout viewport meta tag includes `viewport-fit=cover` to enable `env(safe-area-inset-*)` on notched devices.
-- Component styles are Astro-scoped (`<style>` blocks); class names hashed in built output.
-- Focus management, Escape-key handling, backdrop-click close, and body scroll locking are implemented and should be preserved.
+- **Theme D (target design system):** dark industrial/editorial — charcoal/graphite backgrounds, warm white typography, muted amber "engineering-gold" primary accent, steel-blue secondary, thin borders, smaller radii, mono uppercase section labels, strong hierarchy and intentional whitespace.
+- Moderate visual intensity: no glow, neon, gradients, terminal/gaming aesthetics, or unnecessary animations; card hover limited to border color + small lift; drop glow shadows.
+- Desktop shell: persistent left profile/sidebar (name, role, vertical nav with active accent bar, socials, copyright); mobile: compact top bar + collapsible menu.
+- Old theme used `--navy-*`/`--slate-*`/`--accent` tokens — all references must be replaced (grep-check for stale values).
+- Modal/mobile details preserved: `ProjectModal.astro` uses `100vh`→`100dvh` sizing, safe-area insets via `env(safe-area-inset-*)` (viewport-fit=cover set), absolute 34px close button, slide-up animation; focus trap, Escape, backdrop close, scroll locking must remain intact.
+- Contact form thank-you animation lacks a reduced-motion guard (known debt to fix in redesign).
 
 ## Decisions, constraints & rationale
 
-- **dvh over vh on mobile**: `100vh` on mobile includes area behind address bar, causing top content and close button to be clipped; `100dvh` adjusts to visible viewport. `100vh` kept as fallback for older browsers.
-- **Safe-area insets**: `env(safe-area-inset-top)` applied to modal body `padding-top` (`calc(56px + …)`) and close button `top` (`calc(16px + …)`); `env(safe-area-inset-right)` on close button `right`; `env(safe-area-inset-bottom)` on body `padding-bottom`. Each inset applied once per axis to avoid double-offset.
-- **viewport-fit=cover**: Required in meta tag for `env(safe-area-inset-*)` to return non-zero values on physical devices.
-- **Close button position**: Kept absolute (not sticky) since DOM structure doesn't require sticky behavior.
-- **Do not modify**: project content, architecture illustration, GitHub button, desktop appearance, animations, focus/scroll/Escape/backdrop behavior.
+- Full Theme D redesign of existing site (not new project); phased plan agreed: tokens/global → layout/sidebar/nav → homepage → projects+modal → other pages → responsive/verification.
+- **dvh over vh on mobile:** `100vh` includes area behind address bar; `100vh` kept as fallback.
+- **Safe-area insets:** applied once per axis (modal body padding-top/bottom, close button top/right).
+- Preserve: data structures, routes/404, project modal + architecture diagram (recolor only), GitHub/LinkedIn/email links, resume PDF, Formspree form, canonical/OG metadata, sitemap, robots.txt, domain/Vercel config. No new dependencies; no unrelated refactoring.
+- Do not invent project details, hardware photos, GPIO pin assignments, or physical test results; maintain simulation-vs-physically-validated distinction.
+- **Lost work:** a prior session's Theme D edits were not on disk (project reverted to original theme); plan covers full implementation from scratch.
 
 ## Open questions & assumptions
 
-- Physical-device testing still needed: `dvh` dynamic resizing behavior, actual `env(safe-area-inset-*)` values, and address-bar viewport changes cannot be validated in desktop browser/dev tools.
-- Brand voice, color palette, typography, and broader visual system not yet established beyond this component.
+- Prior redesign loss reason unknown — verify file state before each phase to avoid stale assumptions.
+- Build must be run and reported honestly; interactive behavior (modal, Formspree submission, resume download, mobile dvh/safe-area, nav toggle) requires manual browser/physical-device testing — build success alone doesn't validate it.
