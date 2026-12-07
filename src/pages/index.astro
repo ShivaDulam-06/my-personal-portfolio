@@ -19,6 +19,24 @@ const websiteJsonLd = JSON.stringify({
 
 const featured = projects.find((p) => p.featured);
 const featuredTech = featured ? featured.tech.slice(0, 4) : [];
+
+const interests = [
+  {
+    title: 'Embedded Firmware',
+    description:
+      'Bare-metal and RTOS-based C/C++ on ARM Cortex-M and ESP32 — peripherals, interrupts, and real-time behavior.',
+  },
+  {
+    title: 'PCB & Electronics Design',
+    description:
+      'Schematic capture and layout in KiCad and Altium, from component selection to manufacturable boards.',
+  },
+  {
+    title: 'IoT & Edge AI',
+    description:
+      'Device connectivity over Wi-Fi, BLE, and MQTT, with an eye toward TinyML on resource-constrained hardware.',
+  },
+];
 ---
 
 <Layout
@@ -28,55 +46,47 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
   jsonLd={websiteJsonLd}
 >
   <section class="hero">
-    <p class="hero-eyebrow">Portfolio</p>
+    <p class="hero-eyebrow">Electronics &amp; Embedded Systems</p>
     <h1>{site.name}</h1>
-    <p class="hero-title">{site.title}</p>
+    <p class="hero-role">{site.title}</p>
     <span class="status-pill">Open to internships &amp; opportunities</span>
-    <div class="hero-domains">
-      <span class="domain-tag">Embedded Systems</span>
-      <span class="domain-tag">IoT &amp; Edge AI</span>
-      <span class="domain-tag">PCB Design</span>
-    </div>
     <p class="hero-intro">
-      I'm currently building my skills and working on hands-on projects across three core domains —
-      embedded firmware, IoT connectivity, and PCB design — with a growing focus on edge AI and
-      TinyML for resource-constrained devices. My focus is on understanding systems from the circuit
-      board up through the code that runs on it.
+      I build embedded systems from the circuit board up — firmware for microcontrollers,
+      sensors wired to real I/O, and PCBs designed to carry it all. Currently studying
+      electronics engineering and documenting the work here as it develops.
     </p>
     <div class="hero-actions">
       <a href="/projects" class="btn btn-primary">View Projects</a>
-      <a href="/contact" class="btn btn-outline">Contact</a>
+      <a href={site.resumePath} download class="btn btn-outline">Download Resume</a>
     </div>
   </section>
 
   {featured && (
-    <section class="featured-work">
-      <div class="featured-heading">
-        <p class="featured-eyebrow">Featured Engineering Work</p>
-      </div>
+    <section class="featured">
+      <h2 class="section-heading">Featured Project</h2>
 
-      <div class="featured-card-shell">
+      <div class="featured-shell">
         <button
           type="button"
           class="featured-card"
           data-open-project={featured.anchor}
           aria-label={`View details for ${featured.title}`}
         >
-          <div class="featured-card-visual">
+          <div class="featured-visual">
             <ArchitectureDiagram variant="compact" />
           </div>
 
-          <div class="featured-card-body">
+          <div class="featured-body">
             <div class="featured-status">
-              <span class="badge-status badge-status--completed">Completed</span>
+              <span class="badge-status badge-status--completed">{featured.status}</span>
               {featured.simulationBadge && (
                 <span class="badge-status badge-status--sim">Wokwi Simulation</span>
               )}
             </div>
 
-            <h2 class="featured-card-title">{featured.title}</h2>
+            <h3 class="featured-title">{featured.title}</h3>
 
-            <p class="featured-card-desc">{featured.description}</p>
+            <p class="featured-desc">{featured.description}</p>
 
             <div class="featured-tech">
               {featuredTech.map((t) => (
@@ -95,31 +105,28 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
             href={featured.link}
             target="_blank"
             rel="noopener noreferrer"
-            class="featured-github-link"
+            class="featured-github"
           >
             GitHub Repository <span class="arrow">&rarr;</span>
           </a>
         )}
       </div>
 
-      <a href="/projects" class="view-all-link">
-        View All Projects <span class="arrow">&rarr;</span>
+      <a href="/projects" class="view-all">
+        All Projects <span class="arrow">&rarr;</span>
       </a>
     </section>
   )}
 
-  <section class="hero-cards">
-    <div class="hero-card">
-      <h3>Currently Learning</h3>
-      <p>Embedded systems, firmware development, and PCB design for microcontroller-based projects.</p>
-    </div>
-    <div class="hero-card">
-      <h3>Building Projects</h3>
-      <p>Hands-on work with STM32, ESP32, PCB designs and RTOS — see the Projects page.</p>
-    </div>
-    <div class="hero-card">
-      <h3>Long-Term Goal</h3>
-      <p>To design reliable embedded systems that bridge hardware and software for real-world applications.</p>
+  <section class="interests">
+    <h2 class="section-heading">Engineering Interests</h2>
+    <div class="interests-grid">
+      {interests.map((item) => (
+        <div class="interest-item">
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -128,77 +135,51 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
 
 <style>
   .hero {
-    padding: 32px 0 48px;
-    max-width: 640px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--border);
   }
 
   .hero-eyebrow {
-    font-size: 13px;
     font-family: var(--font-mono);
-    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 16px;
+    color: var(--amber-500);
+    margin-bottom: 18px;
   }
 
   .hero h1 {
-    font-size: 40px;
+    font-size: 44px;
     font-weight: 600;
     letter-spacing: -0.03em;
+    line-height: 1.1;
     color: var(--text-primary);
-    line-height: 1.15;
   }
 
-  .hero-title {
-    font-size: 18px;
-    font-weight: 400;
+  .hero-role {
+    font-size: 17px;
     color: var(--text-secondary);
-    margin-top: 8px;
+    margin-top: 10px;
   }
 
   .status-pill {
     display: inline-block;
     margin-top: 20px;
     padding: 5px 14px;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-muted);
-    border: 1px solid var(--accent-border);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+    color: var(--amber-400);
+    background: var(--amber-muted);
+    border: 1px solid var(--amber-border);
     border-radius: 100px;
-    letter-spacing: 0.01em;
-  }
-
-  .hero-domains {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 20px;
-  }
-
-  .domain-tag {
-    display: inline-block;
-    padding: 5px 12px;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    transition: border-color 0.2s ease, box-shadow 0.25s ease, color 0.2s ease;
-  }
-
-  .domain-tag:hover {
-    border-color: var(--accent-border);
-    box-shadow: 0 0 0 1px var(--accent-border), 0 2px 12px rgba(126, 160, 204, 0.08);
-    color: var(--accent-hover);
   }
 
   .hero-intro {
+    max-width: 560px;
+    margin-top: 24px;
     font-size: 16px;
     color: var(--text-secondary);
-    line-height: 1.7;
-    margin-top: 28px;
   }
 
   .hero-actions {
@@ -207,40 +188,38 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
     margin-top: 32px;
   }
 
-  /* --- Featured Engineering Work --- */
-  .featured-work {
-    margin-top: 56px;
-  }
-
-  .featured-heading {
-    margin-bottom: 20px;
-  }
-
-  .featured-eyebrow {
-    font-size: 13px;
+  .section-heading {
     font-family: var(--font-mono);
-    color: var(--accent);
+    font-size: 13px;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
+    color: var(--amber-500);
+    margin-bottom: 24px;
   }
 
-  .featured-card-shell {
+  /* --- Featured project --- */
+  .featured {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .featured-shell {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 24px;
-    transition: border-color 0.2s ease, box-shadow 0.25s ease;
+    transition: border-color 0.2s ease;
   }
 
-  .featured-card-shell:hover {
-    border-color: var(--accent-border);
-    box-shadow: 0 0 0 1px var(--accent-border), 0 4px 24px rgba(126, 160, 204, 0.08);
+  .featured-shell:hover {
+    border-color: var(--border-hover);
   }
 
   .featured-card {
     display: grid;
-    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
-    gap: 24px;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 28px;
     align-items: center;
     width: 100%;
     text-align: left;
@@ -252,20 +231,20 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
     font: inherit;
   }
 
-  .featured-card-visual {
-    background: rgba(13, 17, 23, 0.5);
+  .featured-visual {
+    background: rgba(0, 0, 0, 0.3);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 12px;
+    padding: 14px;
     overflow: hidden;
     transition: transform 0.25s ease;
   }
 
-  .featured-card:hover .featured-card-visual {
-    transform: scale(1.03);
+  .featured-card:hover .featured-visual {
+    transform: scale(1.02);
   }
 
-  .featured-card-body {
+  .featured-body {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -277,18 +256,18 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
     gap: 8px;
   }
 
-  .featured-card-title {
-    font-size: 17px;
+  .featured-title {
+    font-size: 18px;
     font-weight: 600;
     color: var(--text-primary);
     letter-spacing: -0.01em;
     line-height: 1.3;
   }
 
-  .featured-card-desc {
-    font-size: 13.5px;
+  .featured-desc {
+    font-size: 14px;
     color: var(--text-secondary);
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
   .featured-tech {
@@ -300,7 +279,7 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
   .view-details {
     font-size: 13px;
     font-weight: 500;
-    color: var(--accent);
+    color: var(--amber-500);
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -308,21 +287,21 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
   }
 
   .featured-card:hover .view-details {
-    color: var(--accent-hover);
+    color: var(--amber-400);
   }
 
-  .featured-card .arrow,
-  .featured-github-link .arrow,
-  .view-all-link .arrow {
+  .arrow {
     display: inline-block;
     transition: transform 0.2s ease;
   }
 
-  .featured-card:hover .view-details .arrow {
+  .featured-card:hover .arrow,
+  .featured-github:hover .arrow,
+  .view-all:hover .arrow {
     transform: translateX(3px);
   }
 
-  .featured-github-link {
+  .featured-github {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -331,20 +310,16 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
     border-top: 1px solid var(--border);
     font-size: 13px;
     font-weight: 500;
-    color: var(--accent);
+    color: var(--steel-300);
     text-decoration: none;
     transition: color 0.2s ease;
   }
 
-  .featured-github-link:hover {
-    color: var(--accent-hover);
+  .featured-github:hover {
+    color: var(--amber-400);
   }
 
-  .featured-github-link:hover .arrow {
-    transform: translateX(3px);
-  }
-
-  .view-all-link {
+  .view-all {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -356,71 +331,80 @@ const featuredTech = featured ? featured.tech.slice(0, 4) : [];
     transition: color 0.2s ease;
   }
 
-  .view-all-link:hover {
-    color: var(--accent);
+  .view-all:hover {
+    color: var(--amber-400);
   }
 
-  .view-all-link:hover .arrow {
-    transform: translateX(3px);
+  /* --- Interests --- */
+  .interests {
+    padding-top: 56px;
   }
 
-  .hero-cards {
+  .interests-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 56px;
   }
 
-  .hero-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    transition: border-color 0.2s ease;
+  .interest-item {
+    padding: 4px 28px 4px 0;
   }
 
-  .hero-card:hover {
-    border-color: var(--border-hover);
+  .interest-item + .interest-item {
+    padding-left: 28px;
+    border-left: 1px solid var(--border);
   }
 
-  .hero-card h3 {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--accent);
-    margin-bottom: 10px;
+  .interest-item h3 {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
   }
 
-  .hero-card p {
-    font-size: 14px;
+  .interest-item p {
+    font-size: 13.5px;
     color: var(--text-secondary);
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
-  @media (max-width: 768px) {
-    .hero {
-      padding: 16px 0 36px;
+  @media (max-width: 1024px) {
+    .hero h1 {
+      font-size: 36px;
     }
 
+    .interests-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .interest-item {
+      padding: 0;
+    }
+
+    .interest-item + .interest-item {
+      padding-left: 0;
+      padding-top: 20px;
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  @media (max-width: 640px) {
     .hero h1 {
       font-size: 30px;
     }
 
-    .hero-title {
-      font-size: 16px;
-    }
-
     .hero-actions {
       flex-direction: column;
+      align-items: flex-start;
     }
 
     .featured-card {
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .hero-cards {
-      grid-template-columns: 1fr;
-      margin-top: 40px;
+    .featured {
+      padding: 44px 0;
     }
   }
 </style>

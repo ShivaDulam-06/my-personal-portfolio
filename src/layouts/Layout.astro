@@ -60,61 +60,96 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
     />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="/" class="logo">{site.name}</a>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <a href="/" class="sidebar-identity">
+            <span class="sidebar-name">{site.name}</span>
+            <span class="sidebar-title">{site.title}</span>
+          </a>
+
+          <nav class="sidebar-nav" aria-label="Main navigation">
+            <ul>
+              {navLinks.map((link) => {
+                const isActive =
+                  link.href === '/'
+                    ? currentPath === '/'
+                    : currentPath.startsWith(link.href);
+                return (
+                  <li>
+                    <a href={link.href} class={isActive ? 'active' : ''}>
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-social">
+            <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={`mailto:${site.email}`}>Email</a>
+          </div>
+          <p class="sidebar-copy">&copy; {new Date().getFullYear()} {site.name}</p>
+        </div>
+      </aside>
+
+      <header class="mobile-bar">
+        <a href="/" class="mobile-bar-name">{site.name}</a>
         <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span class="nav-toggle-bar"></span>
           <span class="nav-toggle-bar"></span>
           <span class="nav-toggle-bar"></span>
         </button>
-        <nav class="site-nav" aria-label="Main navigation">
-          <ul>
-            {navLinks.map((link) => {
-              const isActive =
-                link.href === '/'
-                  ? currentPath === '/'
-                  : currentPath.startsWith(link.href);
-              return (
-                <li>
-                  <a href={link.href} class={isActive ? 'active' : ''}>
-                    {link.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </div>
-    </header>
+      </header>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <ul>
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(link.href);
+            return (
+              <li>
+                <a href={link.href} class={isActive ? 'active' : ''}>
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
 
-    <main class="page-content">
-      <div class="container">
-        <slot />
-      </div>
-    </main>
+      <div class="main-wrap">
+        <main class="page-content">
+          <div class="container">
+            <slot />
+          </div>
+        </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-name">
-          <strong>{site.name}</strong>
-          <span>{site.title}</span>
-        </div>
-        <div class="footer-links">
-          <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href={`mailto:${site.email}`}>Email</a>
-        </div>
-        <div class="footer-copy">
-          &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
-        </div>
+        <footer class="site-footer">
+          <div class="container footer-inner">
+            <div class="footer-links">
+              <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href={`mailto:${site.email}`}>Email</a>
+            </div>
+            <div class="footer-copy">
+              &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+            </div>
+          </div>
+        </footer>
       </div>
-    </footer>
+    </div>
 
     <script>
       const toggle = document.querySelector('.nav-toggle');
-      const nav = document.querySelector('.site-nav');
+      const nav = document.querySelector('.mobile-nav');
       toggle?.addEventListener('click', () => {
         const expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));
@@ -124,51 +159,48 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
 
     <style is:global>
       :root {
-        /* --- Color system --- */
-        --navy-900: #0d1117;
-        --navy-850: #11161f;
-        --navy-800: #161b27;
-        --navy-700: #1c2330;
-        --navy-600: #252d3d;
-        --navy-500: #2f3a4e;
-        --navy-400: #41506b;
+        /* --- Color system: charcoal / graphite / amber --- */
+        --graphite-950: #0f0f0f;
+        --graphite-900: #141414;
+        --graphite-850: #181818;
+        --graphite-800: #1e1e1e;
+        --graphite-700: #262626;
+        --graphite-600: #333333;
+        --graphite-500: #424242;
 
-        --gray-300: #9ba4b5;
-        --gray-200: #b8c0cc;
-        --gray-100: #d2d8e0;
-        --gray-050: #e8ecf1;
+        --steel-500: #6b7f96;
+        --steel-400: #7d97b3;
+        --steel-300: #9db2c8;
 
-        --slate-500: #6b8cb5;
-        --slate-400: #7ea0cc;
-        --slate-300: #9bb8d8;
-        --slate-200: #c2d5ec;
-        --slate-100: #dce9f5;
+        --amber-600: #b8862f;
+        --amber-500: #d9a441;
+        --amber-400: #e6b95c;
+        --amber-muted: rgba(217, 164, 65, 0.1);
+        --amber-border: rgba(217, 164, 65, 0.28);
 
-        --accent: #7ea0cc;
-        --accent-hover: #9bb8d8;
-        --accent-muted: rgba(126, 160, 204, 0.12);
-        --accent-border: rgba(126, 160, 204, 0.3);
+        --text-primary: #ece9e2;
+        --text-secondary: #a8a29a;
+        --text-muted: #736e66;
 
-        --text-primary: #d2d8e0;
-        --text-secondary: #9ba4b5;
-        --text-muted: #6b7689;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.14);
+        --border-hover: rgba(217, 164, 65, 0.4);
 
-        --border: rgba(255, 255, 255, 0.06);
-        --border-hover: rgba(126, 160, 204, 0.25);
-
-        --bg-body: #0d1117;
-        --bg-card: #161b27;
-        --bg-card-hover: #1c2330;
+        --bg-body: var(--graphite-900);
+        --bg-card: var(--graphite-850);
+        --bg-card-hover: var(--graphite-800);
+        --error: #c97a6d;
 
         /* --- Typography --- */
         --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
 
-        /* --- Spacing & sizing --- */
-        --container-max: 960px;
-        --header-height: 64px;
-        --radius: 8px;
-        --radius-lg: 12px;
+        /* --- Layout --- */
+        --sidebar-width: 264px;
+        --container-max: 880px;
+        --header-height: 56px;
+        --radius: 4px;
+        --radius-lg: 6px;
       }
 
       * {
@@ -186,76 +218,187 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
         font-weight: 400;
         background-color: var(--bg-body);
         color: var(--text-primary);
-        line-height: 1.6;
+        line-height: 1.65;
         font-size: 16px;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* --- App shell: sidebar + main column --- */
+      .app-shell {
+        display: flex;
         min-height: 100vh;
+        min-height: 100dvh;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        flex: 0 0 var(--sidebar-width);
+        width: var(--sidebar-width);
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 40px 28px 28px;
+        border-right: 1px solid var(--border);
+        background: var(--graphite-950);
+      }
+
+      .sidebar-top {
         display: flex;
         flex-direction: column;
       }
 
-      .container {
-        width: 100%;
-        max-width: var(--container-max);
-        margin: 0 auto;
-        padding: 0 24px;
+      .sidebar-identity {
+        display: block;
+        text-decoration: none;
+        margin-bottom: 48px;
       }
 
-      /* --- Header --- */
-      .site-header {
+      .sidebar-name {
+        display: block;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+        transition: color 0.2s ease;
+      }
+
+      .sidebar-identity:hover .sidebar-name {
+        color: var(--amber-400);
+      }
+
+      .sidebar-title {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        line-height: 1.6;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .sidebar-nav ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .sidebar-nav a {
+        display: block;
+        padding: 8px 12px;
+        font-size: 14px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-left: 1px solid var(--border);
+        transition: color 0.2s ease, border-color 0.2s ease, padding-left 0.2s ease;
+      }
+
+      .sidebar-nav a:hover {
+        color: var(--text-primary);
+        border-left-color: var(--graphite-500);
+        padding-left: 14px;
+      }
+
+      .sidebar-nav a.active {
+        color: var(--amber-400);
+        border-left-color: var(--amber-500);
+      }
+
+      .sidebar-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .sidebar-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .sidebar-social a {
+        font-size: 12px;
+        font-family: var(--font-mono);
+        letter-spacing: 0.04em;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .sidebar-social a:hover {
+        color: var(--amber-400);
+      }
+
+      .sidebar-copy {
+        font-size: 11.5px;
+        color: var(--text-muted);
+      }
+
+      /* --- Mobile bar + nav --- */
+      .mobile-bar {
+        display: none;
         position: sticky;
         top: 0;
         z-index: 100;
-        background: rgba(13, 17, 23, 0.85);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
-      }
-
-      .header-inner {
-        display: flex;
         align-items: center;
         justify-content: space-between;
         height: var(--header-height);
+        padding: 0 20px;
+        background: rgba(15, 15, 15, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
       }
 
-      .logo {
+      .mobile-bar-name {
         font-size: 15px;
         font-weight: 600;
         color: var(--text-primary);
         text-decoration: none;
-        letter-spacing: -0.01em;
-        transition: color 0.2s ease;
       }
 
-      .logo:hover {
-        color: var(--accent);
+      .mobile-nav {
+        display: none;
+        position: sticky;
+        top: var(--header-height);
+        z-index: 90;
+        background: var(--graphite-950);
+        border-bottom: 1px solid var(--border);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
       }
 
-      .site-nav ul {
-        display: flex;
+      .mobile-nav.open {
+        max-height: 360px;
+      }
+
+      .mobile-nav ul {
         list-style: none;
-        gap: 4px;
+        display: flex;
+        flex-direction: column;
+        padding: 8px 20px 14px;
       }
 
-      .site-nav a {
+      .mobile-nav a {
         display: block;
-        padding: 8px 14px;
+        padding: 12px 4px;
         font-size: 14px;
-        font-weight: 400;
         color: var(--text-secondary);
         text-decoration: none;
-        border-radius: var(--radius);
-        transition: color 0.2s ease, background 0.2s ease;
+        border-bottom: 1px solid var(--border);
       }
 
-      .site-nav a:hover {
-        color: var(--text-primary);
-        background: rgba(255, 255, 255, 0.04);
+      .mobile-nav li:last-child a {
+        border-bottom: none;
       }
 
-      .site-nav a.active {
-        color: var(--accent);
+      .mobile-nav a.active {
+        color: var(--amber-400);
       }
 
       .nav-toggle {
@@ -269,24 +412,36 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
       }
 
       .nav-toggle-bar {
-        width: 22px;
-        height: 2px;
+        width: 20px;
+        height: 1.5px;
         background: var(--text-primary);
-        border-radius: 2px;
-        transition: transform 0.25s ease, opacity 0.2s ease;
+        border-radius: 1px;
       }
 
-      /* --- Main content --- */
+      /* --- Main column --- */
+      .main-wrap {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
       .page-content {
         flex: 1;
-        padding: 56px 0 64px;
+        padding: 64px 0 72px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 0 24px;
       }
 
       /* --- Footer --- */
       .site-footer {
         border-top: 1px solid var(--border);
-        background: var(--navy-850);
-        padding: 32px 0;
+        padding: 20px 0;
       }
 
       .footer-inner {
@@ -294,69 +449,56 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-      }
-
-      .footer-name {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .footer-name strong {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text-primary);
-      }
-
-      .footer-name span {
-        font-size: 13px;
-        color: var(--text-muted);
+        gap: 12px;
       }
 
       .footer-links {
         display: flex;
-        gap: 24px;
+        flex-wrap: wrap;
+        gap: 20px;
       }
 
       .footer-links a {
-        font-size: 13px;
+        font-size: 12.5px;
+        font-family: var(--font-mono);
+        letter-spacing: 0.03em;
         color: var(--text-secondary);
         text-decoration: none;
         transition: color 0.2s ease;
       }
 
       .footer-links a:hover {
-        color: var(--accent);
+        color: var(--amber-400);
       }
 
       .footer-copy {
         font-size: 12px;
         color: var(--text-muted);
-        width: 100%;
-        text-align: center;
-        margin-top: 8px;
       }
 
       /* --- Shared page elements --- */
       .page-header {
-        margin-bottom: 40px;
+        margin-bottom: 48px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
       }
 
       .page-header h1 {
-        font-size: 28px;
+        font-size: 34px;
         font-weight: 600;
         letter-spacing: -0.02em;
+        line-height: 1.2;
         color: var(--text-primary);
       }
 
       .page-header .subtitle {
-        margin-top: 8px;
+        margin-top: 10px;
         font-size: 15px;
         color: var(--text-secondary);
       }
 
       .section {
-        margin-bottom: 48px;
+        margin-bottom: 56px;
       }
 
       .section:last-child {
@@ -364,11 +506,13 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
       }
 
       .section h2 {
-        font-size: 18px;
+        font-family: var(--font-mono);
+        font-size: 13px;
         font-weight: 500;
-        color: var(--text-primary);
-        margin-bottom: 16px;
-        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--amber-500);
+        margin-bottom: 20px;
       }
 
       .section p {
@@ -402,147 +546,109 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
       }
 
       .btn-primary {
-        background: var(--accent);
-        color: var(--navy-900);
-        border-color: var(--accent);
+        background: var(--amber-500);
+        color: #16130c;
+        border-color: var(--amber-500);
       }
 
       .btn-primary:hover {
-        background: var(--accent-hover);
-        border-color: var(--accent-hover);
+        background: var(--amber-400);
+        border-color: var(--amber-400);
       }
 
       .btn-outline {
         background: transparent;
         color: var(--text-primary);
-        border-color: var(--navy-500);
+        border-color: var(--graphite-500);
       }
 
       .btn-outline:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-
-      /* --- Cards --- */
-      .card {
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 24px;
-        transition: border-color 0.2s ease, background 0.2s ease;
-      }
-
-      .card:hover {
-        border-color: var(--border-hover);
-        background: var(--bg-card-hover);
+        border-color: var(--amber-500);
+        color: var(--amber-400);
       }
 
       /* --- Badge / tag --- */
       .badge {
         display: inline-block;
         padding: 4px 10px;
-        font-size: 12px;
+        font-size: 11.5px;
         font-family: var(--font-mono);
         font-weight: 400;
-        border-radius: 4px;
-        background: var(--accent-muted);
-        color: var(--accent);
-        border: 1px solid var(--accent-border);
+        border-radius: 3px;
+        background: var(--graphite-800);
+        color: var(--steel-300);
+        border: 1px solid var(--border);
       }
 
       .badge-status {
         display: inline-block;
         padding: 4px 10px;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 500;
-        border-radius: 4px;
+        font-family: var(--font-mono);
+        border-radius: 3px;
       }
 
       .badge-status--in-progress {
-        background: rgba(200, 170, 100, 0.12);
-        color: #d4b87a;
-        border: 1px solid rgba(200, 170, 100, 0.25);
+        background: rgba(217, 164, 65, 0.1);
+        color: var(--amber-400);
+        border: 1px solid rgba(217, 164, 65, 0.3);
       }
 
       .badge-status--coming-soon {
-        background: rgba(150, 160, 175, 0.12);
+        background: rgba(255, 255, 255, 0.04);
         color: var(--text-muted);
-        border: 1px solid rgba(150, 160, 175, 0.2);
+        border: 1px solid var(--border);
       }
 
       .badge-status--completed {
-        background: rgba(110, 180, 120, 0.12);
-        color: #8fcf9a;
-        border: 1px solid rgba(110, 180, 120, 0.25);
+        background: rgba(122, 176, 130, 0.1);
+        color: #9ccda4;
+        border: 1px solid rgba(122, 176, 130, 0.3);
       }
 
       .badge-status--sim {
-        background: rgba(126, 160, 204, 0.12);
-        color: var(--accent);
-        border: 1px solid var(--accent-border);
+        background: rgba(125, 151, 179, 0.1);
+        color: var(--steel-300);
+        border: 1px solid rgba(125, 151, 179, 0.3);
       }
 
       /* --- Focus styles for accessibility --- */
       a:focus-visible,
       button:focus-visible {
-        outline: 2px solid var(--accent);
+        outline: 2px solid var(--amber-500);
         outline-offset: 2px;
       }
 
-      /* --- Responsive --- */
-      @media (max-width: 768px) {
+      /* --- Responsive: sidebar collapses below 1024px --- */
+      @media (max-width: 1024px) {
+        .sidebar {
+          display: none;
+        }
+
+        .mobile-bar {
+          display: flex;
+        }
+
         .nav-toggle {
           display: flex;
         }
 
-        .site-nav {
-          position: absolute;
-          top: var(--header-height);
-          left: 0;
-          right: 0;
-          background: var(--navy-850);
-          border-bottom: 1px solid var(--border);
-          max-height: 0;
-          overflow: hidden;
-          transition: max-height 0.25s ease;
-        }
-
-        .site-nav.open {
-          max-height: 360px;
-        }
-
-        .site-nav ul {
-          flex-direction: column;
-          padding: 8px 24px 16px;
-          gap: 0;
-        }
-
-        .site-nav a {
-          padding: 12px 8px;
-          border-radius: 0;
-          border-bottom: 1px solid var(--border);
-        }
-
-        .site-nav li:last-child a {
-          border-bottom: none;
+        .mobile-nav:not(.open) {
+          display: none;
         }
 
         .page-content {
-          padding: 36px 0 48px;
+          padding: 40px 0 56px;
         }
 
         .page-header h1 {
-          font-size: 24px;
+          font-size: 28px;
         }
 
         .footer-inner {
           flex-direction: column;
           align-items: flex-start;
-          text-align: left;
-        }
-
-        .footer-copy {
-          text-align: left;
         }
       }
     </style>

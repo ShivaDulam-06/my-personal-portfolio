@@ -113,7 +113,7 @@ import { site } from '../data/site';
     font-family: var(--font-sans);
     font-size: 15px;
     color: var(--text-primary);
-    background: var(--navy-800);
+    background: var(--graphite-900);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 11px 14px;
@@ -129,7 +129,7 @@ import { site } from '../data/site';
   .form-field input:focus,
   .form-field textarea:focus {
     outline: none;
-    border-color: var(--accent);
+    border-color: var(--amber-500);
   }
 
   .form-submit {
@@ -144,7 +144,6 @@ import { site } from '../data/site';
     align-items: center;
     justify-content: center;
     padding: 24px;
-    animation: overlay-in 0.18s ease-out;
   }
 
   .modal-overlay[hidden] {
@@ -154,7 +153,7 @@ import { site } from '../data/site';
   .modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(10, 16, 28, 0.72);
+    background: rgba(10, 10, 10, 0.72);
     backdrop-filter: blur(2px);
     border-radius: var(--radius-lg);
   }
@@ -164,12 +163,11 @@ import { site } from '../data/site';
     text-align: center;
     padding: 36px 28px;
     background: var(--bg-card);
-    border: 1px solid var(--accent-border);
+    border: 1px solid var(--amber-border);
     border-radius: var(--radius-lg);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
     max-width: 420px;
     width: 100%;
-    animation: modal-in 0.22s ease-out;
   }
 
   @keyframes overlay-in {
@@ -201,7 +199,7 @@ import { site } from '../data/site';
   }
 
   .thank-you-icon {
-    color: var(--accent);
+    color: var(--amber-500);
     margin-bottom: 16px;
   }
 
@@ -248,7 +246,7 @@ import { site } from '../data/site';
 
   .contact-link:hover {
     border-color: var(--border-hover);
-    color: var(--accent);
+    color: var(--amber-400);
   }
 
   .contact-link-arrow {
@@ -264,6 +262,26 @@ import { site } from '../data/site';
     .contact-layout {
       grid-template-columns: 1fr;
       gap: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .modal-overlay {
+      animation: overlay-in 0.18s ease-out;
+    }
+
+    .thank-you {
+      animation: modal-in 0.22s ease-out;
+    }
+
+    @keyframes overlay-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modal-in {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
   }
 </style>
