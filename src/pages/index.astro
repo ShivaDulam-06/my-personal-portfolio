@@ -17,8 +17,7 @@ const websiteJsonLd = JSON.stringify({
   url: 'https://shivadulam.is-a.dev/',
 });
 
-const featured = projects.find((p) => p.featured);
-const featuredTech = featured ? featured.tech.slice(0, 4) : [];
+const featuredProjects = projects.filter((p) => p.featured);
 
 const interests = [
   {
@@ -61,59 +60,65 @@ const interests = [
     </div>
   </section>
 
-  {featured && (
+  {featuredProjects.length > 0 && (
     <section class="featured">
-      <h2 class="section-heading">Featured Project</h2>
+      <h2 class="section-heading">Featured Projects</h2>
 
-      <div class="featured-shell">
-        <button
-          type="button"
-          class="featured-card"
-          data-open-project={featured.anchor}
-          aria-label={`View details for ${featured.title}`}
-        >
-          <div class="featured-visual">
-            <ArchitectureDiagram variant="compact" />
-          </div>
-
-          <div class="featured-body">
-            <div class="featured-status">
-              <span class="badge-status badge-status--completed">{featured.status}</span>
-              {featured.simulationBadge && (
-                <span class="badge-status badge-status--sim">Wokwi Simulation</span>
+      <div class="featured-list">
+        {featuredProjects.map((project) => (
+          <div class="featured-shell">
+            <button
+              type="button"
+              class="featured-card"
+              data-open-project={project.anchor}
+              aria-label={`View details for ${project.title}`}
+            >
+              {project.anchor === 'smart-agriculture' && (
+                <div class="featured-visual">
+                  <ArchitectureDiagram variant="compact" />
+                </div>
               )}
-            </div>
 
-            <h3 class="featured-title">{featured.title}</h3>
+              <div class="featured-body">
+                <div class="featured-status">
+                  <span class="badge-status badge-status--completed">{project.status}</span>
+                  {project.simulationBadge && (
+                    <span class="badge-status badge-status--sim">Wokwi Simulation</span>
+                  )}
+                </div>
 
-            <p class="featured-desc">{featured.description}</p>
+                <h3 class="featured-title">{project.title}</h3>
 
-            <div class="featured-tech">
-              {featuredTech.map((t) => (
-                <span class="badge">{t}</span>
-              ))}
-            </div>
+                <p class="featured-desc">{project.description}</p>
 
-            <span class="view-details">
-              View Details <span class="arrow">&rarr;</span>
-            </span>
+                <div class="featured-tech">
+                  {project.tech.slice(0, 4).map((t) => (
+                    <span class="badge">{t}</span>
+                  ))}
+                </div>
+
+                <span class="view-details">
+                  View Details <span class="arrow">&rarr;</span>
+                </span>
+              </div>
+            </button>
+
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="featured-github"
+              >
+                GitHub Repository <span class="arrow">&rarr;</span>
+              </a>
+            )}
           </div>
-        </button>
-
-        {featured.link && (
-          <a
-            href={featured.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="featured-github"
-          >
-            GitHub Repository <span class="arrow">&rarr;</span>
-          </a>
-        )}
+        ))}
       </div>
 
       <a href="/projects" class="view-all">
-        All Projects <span class="arrow">&rarr;</span>
+        View All Projects <span class="arrow">&rarr;</span>
       </a>
     </section>
   )}
@@ -202,6 +207,12 @@ const interests = [
   .featured {
     padding: 56px 0;
     border-bottom: 1px solid var(--border);
+  }
+
+  .featured-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
 
   .featured-shell {
@@ -322,17 +333,23 @@ const interests = [
   .view-all {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    margin-top: 20px;
-    font-size: 13.5px;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 11px 22px;
+    font-size: 14px;
     font-weight: 500;
-    color: var(--text-secondary);
+    color: var(--accent);
+    background: var(--accent-muted);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   }
 
   .view-all:hover {
-    color: var(--accent);
+    color: var(--accent-hover);
+    border-color: var(--accent);
+    background: rgba(126, 160, 204, 0.16);
   }
 
   /* --- Interests --- */
