@@ -121,8 +121,9 @@ const ordered = featured ? [featured, ...others] : others;
   }
 
   .project-card:hover {
-    border-color: var(--border-hover);
+    border-color: var(--accent-border);
     background: var(--bg-card-hover);
+    box-shadow: 0 0 0 1px var(--accent-border), 0 6px 24px rgba(126, 160, 204, 0.1);
     transform: translateY(-2px);
   }
 
@@ -142,7 +143,7 @@ const ordered = featured ? [featured, ...others] : others;
   }
 
   .project-card-visual {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(13, 17, 23, 0.5);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 14px;
@@ -197,7 +198,7 @@ const ordered = featured ? [featured, ...others] : others;
   .view-details {
     font-size: 13px;
     font-weight: 500;
-    color: var(--amber-500);
+    color: var(--accent);
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -207,7 +208,7 @@ const ordered = featured ? [featured, ...others] : others;
   }
 
   .project-card--interactive:hover .view-details {
-    color: var(--amber-400);
+    color: var(--accent-hover);
     opacity: 1;
   }
 
@@ -225,13 +226,13 @@ const ordered = featured ? [featured, ...others] : others;
   .github-link {
     font-size: 13px;
     font-weight: 500;
-    color: var(--steel-300);
+    color: var(--accent);
     text-decoration: none;
     transition: color 0.2s ease;
   }
 
   .github-link:hover {
-    color: var(--amber-400);
+    color: var(--accent-hover);
   }
 
   .github-link .arrow,

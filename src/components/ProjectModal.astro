@@ -225,7 +225,7 @@ const projectData = detailProjects.map((p) => ({
   }
 
   .project-modal::backdrop {
-    background: rgba(10, 10, 10, 0.72);
+    background: rgba(8, 11, 16, 0.72);
     backdrop-filter: blur(2px);
   }
 
@@ -241,10 +241,10 @@ const projectData = detailProjects.map((p) => ({
     margin: 6vh auto;
     width: min(640px, 92vw);
     max-height: 88vh;
-    background: var(--graphite-850);
+    background: var(--navy-850);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -270,12 +270,12 @@ const projectData = detailProjects.map((p) => ({
 
   .project-modal-close:hover {
     color: var(--text-primary);
-    border-color: var(--amber-border);
-    background: var(--amber-muted);
+    border-color: var(--accent-border);
+    background: rgba(126, 160, 204, 0.08);
   }
 
   .project-modal-close:focus-visible {
-    outline: 2px solid var(--amber-500);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -293,7 +293,7 @@ const projectData = detailProjects.map((p) => ({
 
   /* --- Architecture visual: moderate, balanced size --- */
   .modal-visual {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(13, 17, 23, 0.5);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 14px;
@@ -384,8 +384,8 @@ const projectData = detailProjects.map((p) => ({
     font-weight: 500;
     font-family: var(--font-sans);
     color: var(--text-primary);
-    background: var(--graphite-900);
-    border: 1px solid var(--amber-border);
+    background: var(--navy-900, #0d1117);
+    border: 1px solid var(--accent-border);
     border-radius: var(--radius);
     text-decoration: none;
     cursor: pointer;
@@ -393,13 +393,13 @@ const projectData = detailProjects.map((p) => ({
   }
 
   .modal-github-btn:hover {
-    background: var(--amber-muted);
-    border-color: var(--amber-500);
-    box-shadow: 0 0 0 1px var(--amber-border), 0 4px 18px rgba(217, 164, 65, 0.12);
+    background: rgba(126, 160, 204, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-border), 0 4px 18px rgba(126, 160, 204, 0.18);
   }
 
   .modal-github-btn:focus-visible {
-    outline: 2px solid var(--amber-500);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
