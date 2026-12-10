@@ -3,7 +3,7 @@
 ## Product intent & audience
 
 - Astro 5.2.5 static portfolio for an Electronics & Embedded Systems Engineer (embedded systems, IoT, firmware, microcontrollers, PCB design).
-- Audience: recruiters/peers on desktop and mobile; should read as a premium hardware-oriented engineering portfolio, not a generic software dev template.
+- Audience: recruiters/peers on desktop and mobile; premium hardware-oriented engineering portfolio, not a generic software dev template.
 - Six content routes (Home, About, Projects, Skills, Resume, Contact) plus custom 404.
 
 ## Brand personality & voice
@@ -24,17 +24,17 @@
 
 ## Decisions, constraints & rationale
 
-- **Homepage Featured Projects (approved):** max three curated projects, followed by a prominent "View All Projects" link to `/projects/`. Do not force three — only show projects with genuine work. DAMS (Smart Agriculture Monitoring System) is always featured first, keeping its Completed and Wokwi Simulation badges. Per current data, only DAMS qualifies (STM32 Sensor Node is In Progress but placeholder content; rest are Coming Soon); section grows as entries earn their place. Homepage filters existing `projects` data (DAMS via `featured` flag) — no new data fields. All five entries stay on the Projects page, including In Progress/Coming Soon placeholders. Heading styled as mono uppercase section label; featured cards keep diagram/badges/tags/modal-trigger pattern.
-- **State discrepancy (critical):** prior session report claimed an amber/graphite redesign on disk; user's audit says navy/slate. Verify actual file state before implementation.
+- **Homepage Featured Projects (approved & implemented):** driven entirely by the existing `featured` flag — no new data fields, no automatic promotion. DAMS (Smart Agriculture Monitoring System) is featured first with Completed + Wokwi Simulation badges, diagram, tags, modal trigger. Currently exactly one featured project; card spans full content width so a single project looks intentional, no empty grid slots. Future projects can be explicitly marked `featured` in project data once they have sufficient documented work; up to three, stacked. Prominent "View All Projects" button below links to `/projects/`. Heading styled as mono uppercase section label. All five entries remain on the Projects page, including In Progress/Coming Soon placeholders.
+- **Build verified:** production build succeeded — 7 pages + sitemap, no errors; built homepage output confirmed (heading, DAMS card, View All Projects link, zero placeholder projects on homepage).
+- **State discrepancy resolved:** prior report of an amber/graphite redesign on disk was false; navy/slate was confirmed and retained. Continue verifying actual file state before edits given this project's history of reverted/lost work.
 - **Not a Git repo:** back up current working files (e.g. `.theme-backup/` inside project, excluded from build) before edits; location pending user confirmation.
 - Preserve: project data, routes/404, SEO/canonical/OG, sitemap, robots.txt, Formspree behavior, resume PDF, modal interaction logic, GitHub/LinkedIn/email links, domain/Vercel config. No new dependencies; no unrelated refactoring.
 - Do not invent project details, hardware photos, GPIO pin assignments, physical test results, images, progress, or completion claims; maintain simulation-vs-physically-validated distinction.
 - **Lost work history:** a prior session's Theme D edits were lost/reverted — hence backup and file-state verification requirements.
-- **Plan mode active:** no file edits until the complete plan is finalized and user-approved (homepage featured-projects plan is drafted, awaiting approval).
+- Implementation done in small verifiable phases; plan mode no longer blocking (plan was user-approved).
 
 ## Open questions & assumptions
 
-- Which palette is actually on disk (amber vs navy) — verify before implementation.
 - Backup location `.theme-backup/` — awaiting user confirmation.
-- Whether to feature In Progress projects for a fuller section: deferred; user may opt in later with one change.
-- Interactive behavior (modal, Formspree, resume download, mobile nav, dvh/safe-area) requires manual browser/device testing; build success alone doesn't validate it.
+- Remaining manual testing required: DAMS detail modal from featured card (X, Escape, backdrop close), View All Projects navigation, and on a physical phone — hamburger menu and modal top-section/X-button visibility after the earlier mobile fix.
+- Contact form thank-you animation reduced-motion guard still unaddressed (known debt).
