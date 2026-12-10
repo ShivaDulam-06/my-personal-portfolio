@@ -16,6 +16,18 @@ const currentPath = Astro.url.pathname;
 const normalizedPath =
   currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
 const canonicalUrl = new URL(normalizedPath, Astro.site).href;
+
+const isHome = currentPath === '/' || currentPath === '';
+// On the homepage, nav links scroll to sections; on dedicated
+// routes they navigate back to the corresponding homepage section.
+const navItems = [
+  { label: 'Home', href: isHome ? '#home' : '/' },
+  { label: 'About', href: isHome ? '#about' : '/#about' },
+  { label: 'Projects', href: isHome ? '#projects' : '/#projects' },
+  { label: 'Skills', href: isHome ? '#skills' : '/#skills' },
+  { label: 'Resume', href: isHome ? '#resume' : '/#resume' },
+  { label: 'Contact', href: isHome ? '#contact' : '/#contact' },
+];
 ---
 
 <!doctype html>
@@ -70,14 +82,14 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
         </button>
         <nav class="site-nav" aria-label="Main navigation">
           <ul>
-            {navLinks.map((link) => {
+            {navItems.map((link) => {
               const isActive =
-                link.href === '/'
-                  ? currentPath === '/'
-                  : currentPath.startsWith(link.href);
+                link.label === 'Home'
+                  ? isHome
+                  : !isHome && currentPath.startsWith(link.label.toLowerCase() === 'projects' ? '/projects' : `/${link.label.toLowerCase()}`);
               return (
                 <li>
-                  <a href={link.href} class={isActive ? 'active' : ''}>
+                  <a href={link.href} class={isActive ? 'active' : ''} data-nav-link={isHome ? link.href : undefined}>
                     {link.label}
                   </a>
                 </li>
@@ -120,6 +132,49 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
         toggle.setAttribute('aria-expanded', String(!expanded));
         nav?.classList.toggle('open');
       });
+
+      // Close the mobile menu after choosing a section link.
+      nav?.addEventListener('click', (e) => {
+        if (e.target instanceof Element && e.target.closest('a')) {
+          toggle?.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('open');
+        }
+      });
+
+      // Active-section indicator (homepage only).
+      const sectionLinks = document.querySelectorAll('[data-nav-link]');
+      if (sectionLinks.length > 0) {
+        const sections = Array.from(sectionLinks)
+          .map((link) => document.querySelector(link.getAttribute('data-nav-link')))
+          .filter(Boolean);
+        const header = document.querySelector('.site-header');
+
+        const setActive = () => {
+          const offset = (header?.offsetHeight ?? 64) + 24;
+          let currentId = sections[0]?.id;
+          for (const section of sections) {
+            if (section.getBoundingClientRect().top <= offset) {
+              currentId = section.id;
+            }
+          }
+          sectionLinks.forEach((link) => {
+            const isCurrent = link.getAttribute('data-nav-link') === `#${currentId}`;
+            link.classList.toggle('active', isCurrent);
+          });
+        };
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(() => {
+              setActive();
+              ticking = false;
+            });
+          }
+        }, { passive: true });
+        setActive();
+      }
     </script>
 
     <style is:global>
@@ -180,6 +235,7 @@ const canonicalUrl = new URL(normalizedPath, Astro.site).href;
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--header-height) + 16px);
       }
 
       body {
