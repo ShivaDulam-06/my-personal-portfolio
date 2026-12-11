@@ -1,0 +1,41 @@
+---
+// Full projects gallery shared by the homepage Projects section and the
+// /projects page. Featured project renders first; content comes from
+// src/data/projects.ts only.
+import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  columns?: 'two' | 'one';
+}
+
+const { columns = 'two' } = Astro.props;
+
+const featured = projects.find((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+const ordered = featured ? [featured, ...others] : others;
+---
+
+<div class:list={['projects-grid', `projects-grid--${columns}`]}>
+  {ordered.map((project) => (
+    <ProjectCard project={project} />
+  ))}
+</div>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .projects-grid--one {
+    grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 640px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
